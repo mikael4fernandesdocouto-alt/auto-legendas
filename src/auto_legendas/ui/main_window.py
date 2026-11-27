@@ -119,6 +119,7 @@ class ProcessingThread(QThread):
             except Exception as error:
                 traceback.print_exc()
                 ass_path.unlink(missing_ok=True)
+                video_path.unlink(missing_ok=True)
                 failed += 1
                 self.item_failed.emit(source_text, str(error))
 

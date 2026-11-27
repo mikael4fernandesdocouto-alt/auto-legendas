@@ -5,7 +5,7 @@ para **Reels** e **YouTube**. Os vídeos não são enviados para servidores.
 
 ## Estado atual
 
-Versão atual: **V2 (0.2.0)**.
+Versão atual: **V2.0.1 (0.2.1)**.
 
 - português, inglês e detecção automática;
 - seleção de vários vídeos de uma vez;
@@ -14,6 +14,8 @@ Versão atual: **V2 (0.2.0)**.
 - continuação automática quando um item falha;
 - reutilização do modelo Whisper durante toda a fila;
 - nomes de saída seguros, sem sobrescrever resultados existentes;
+- preservação da faixa de áudio original, sem recodificação;
+- preservação dos timestamps de áudio e vídeo para evitar perda de sincronia;
 - três níveis de qualidade;
 - perfil Reels em 9:16, com fundo desfocado e destaque por palavra;
 - perfil YouTube, preservando o formato original;
@@ -63,6 +65,10 @@ pyinstaller --noconfirm --windowed --name AutoLegendas ^
 
 A transcrição acontece no próprio computador. Somente o download inicial do
 modelo usa a internet.
+
+O Whisper apenas lê o áudio para gerar os tempos e textos. Na exportação, o
+aplicativo copia diretamente a faixa de áudio do vídeo original e não utiliza
+um áudio temporário ou recodificado.
 
 ## Tecnologias
 
