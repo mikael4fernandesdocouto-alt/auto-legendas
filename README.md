@@ -5,9 +5,15 @@ para **Reels** e **YouTube**. Os vídeos não são enviados para servidores.
 
 ## Estado atual
 
-Esta é a primeira versão funcional (MVP):
+Versão atual: **V2 (0.2.0)**.
 
 - português, inglês e detecção automática;
+- seleção de vários vídeos de uma vez;
+- importação de todos os vídeos de uma pasta;
+- fila sequencial com status individual;
+- continuação automática quando um item falha;
+- reutilização do modelo Whisper durante toda a fila;
+- nomes de saída seguros, sem sobrescrever resultados existentes;
 - três níveis de qualidade;
 - perfil Reels em 9:16, com fundo desfocado e destaque por palavra;
 - perfil YouTube, preservando o formato original;
@@ -16,7 +22,9 @@ Esta é a primeira versão funcional (MVP):
 - processamento local com faster-whisper;
 - interface simples para Windows 10/11.
 
-> A revisão visual e a edição manual das frases entrarão na próxima versão.
+Cada vídeo produz seu próprio arquivo SRT e MP4. A pasta selecionada não é
+percorrida recursivamente: vídeos dentro de subpastas precisam ser adicionados
+separadamente.
 
 ## Requisitos para desenvolvimento
 

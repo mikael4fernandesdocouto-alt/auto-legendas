@@ -17,6 +17,8 @@ from .models import (
 class Transcriber:
     def __init__(self, progress: Callable[[int, str], None] | None = None) -> None:
         self.progress = progress or (lambda _value, _message: None)
+        self._model = None
+        self._model_key: tuple[str, str, str] | None = None
 
     @staticmethod
     def _device() -> tuple[str, str]:
@@ -40,11 +42,20 @@ class Transcriber:
 
         selected_model = model_name(language, quality)
         device, compute_type = self._device()
-        self.progress(5, f"Carregando o modelo {selected_model}…")
-        model = WhisperModel(selected_model, device=device, compute_type=compute_type)
+        model_key = (selected_model, device, compute_type)
+        if self._model is None or self._model_key != model_key:
+            self.progress(5, f"Carregando o modelo {selected_model}…")
+            self._model = WhisperModel(
+                selected_model,
+                device=device,
+                compute_type=compute_type,
+            )
+            self._model_key = model_key
+        else:
+            self.progress(5, f"Reutilizando o modelo {selected_model}…")
 
         self.progress(12, "Analisando e transcrevendo o áudio…")
-        raw_segments, info = model.transcribe(
+        raw_segments, info = self._model.transcribe(
             video_path,
             language=None if language is Language.AUTO else language.value,
             beam_size=5,
